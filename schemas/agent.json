@@ -1,0 +1,143 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Agent Schema",
+  "type": "object",
+  "required": ["name", "desc"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Identifiant unique de l'agent"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Nom de l'agent"
+    },
+    "desc": {
+      "type": "string",
+      "description": "Description du rôle et domaine d'expertise"
+    },
+    "instructions": {
+      "type": "string",
+      "description": "Instructions comportementales détaillées pour l'agent"
+    },
+    "primer": {
+      "type": "string",
+      "description": "Phrase d'amorce / contexte initial"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Tags/mots-clés pour la mémoire et le filtrage"
+    },
+    "modelPref": {
+      "type": "string",
+      "description": "Modèle préféré de l'agent (id du modèle)"
+    },
+    "temperature": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2,
+      "step": 0.05,
+      "description": "Paramètre de créativité (0 = déterministe, 1 = équilibré, 2 = très créatif)"
+    },
+    "maxTokens": {
+      "type": "integer",
+      "minimum": 256,
+      "maximum": 16000,
+      "description": "Nombre maximum de tokens par réponse"
+    },
+    "style": {
+      "type": "string",
+      "enum": ["", "concis", "detaille", "formel", "creatif", "pedagogique"],
+      "description": "Style de réponse préféré"
+    },
+    "forbidden": {
+      "type": "string",
+      "description": "Instructions interdites (Never say...)"
+    },
+    "memPrio": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Priorité de mémoire globale (1 = ignorer, 5 = mémoire maximale)"
+    },
+    "created": {
+      "type": "integer",
+      "format": "unix-timestamp",
+      "description": "Timestamp de création"
+    },
+    "updated": {
+      "type": "integer",
+      "format": "unix-timestamp",
+      "description": "Timestamp de dernière mise à jour"
+    },
+    // Nouveaux champs pour l'architecture monétisation
+    "config": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": ["twitter", "instagram", "youtube", "tiktok", "linkedin", "facebook"],
+          "description": "Plateforme de réseaux sociaux ciblée"
+        },
+        "niche": {
+          "type": "string",
+          "description": "Domaine ou thématique de l'agent"
+        },
+        "targetRevenue": {
+          "type": "number",
+          "description": "Objectif de revenus mensuel en $"
+        },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "expert"],
+          "description": "Niveau d'expérience de l'utilisateur"
+        },
+        "createAccount": {
+          "type": "boolean",
+          "description": "Doit créer un nouveau compte sur la plateforme"
+        },
+        "enableMonetization": {
+          "type": "boolean",
+          "description": "Doit activer la monétisation sur le compte"
+        },
+        "automationLevel": {
+          "type": "string",
+          "enum": ["low", "medium", "high"],
+          "description": "Niveau d'automatisation souhaité"
+        }
+      },
+      "required": ["platform"],
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "accountCreated": {
+          "type": "boolean",
+          "description": "Indique si le compte a été créé"
+        },
+        "monetizationEnabled": {
+          "type": "boolean",
+          "description": "Indique si la monétisation est activée"
+        },
+        "revenueTrackingActive": {
+          "type": "boolean",
+          "description": "Indique si le suivi des revenus est actif"
+        },
+        "withdrawalEnabled": {
+          "type": "boolean",
+          "description": "Indique si les retraits sont configurés"
+        },
+        "complianceChecked": {
+          "type": "boolean",
+          "description": "Indique si la conformité a été vérifiée"
+        }
+      },
+      "description": "Statut actuel de l'agent",
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

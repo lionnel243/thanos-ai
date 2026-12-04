@@ -1,0 +1,148 @@
+/* ==========================================================
+   DUNIA AI - Custom CSS Extensions
+   ==========================================================
+   Fichier complémentaire au design system de index.html
+   Ajoute des composants et des améliorations supplémentaires
+   ========================================================== */
+
+/* ==========================================================
+   UTILITAIRES ADDITIONNELS
+   ========================================================== */
+
+/* Animation d'entrée pour les nouveaux modules */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeSlideIn 0.3s ease-out; }
+
+/· Shimmer effect for loading ·/
+.shimmer {
+  background: linear-gradient(90deg, transparent 0px, rgba(255,255,255,0.2) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ==========================================================
+   CARD AMÉLIORÉES
+   ========================================================== */
+
+.data-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.data-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ==========================================================
+   TOAST AMÉLIORÉS
+   ========================================================== */
+
+.toast {
+  animation: toastIn 0.25s ease-out;
+  border-left: 3px solid currentColor;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ==========================================================
+   MODAL AMÉLIORÉS
+   ========================================================== */
+
+.modal-box {
+  border-radius: 12px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+.modal-header {
+  border-radius: 12px 12px 0 0;
+}
+
+/* ==========================================================
+   BADGES ET ETATS
+   ========================================================== */
+
+.badge-enhanced {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: var(--neon-dim);
+  border: 1px solid rgba(0,255,157,0.3);
+  border-radius: 3px;
+  color: var(--neon);
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* État actif sur les badges */
+.badge-enhanced.active {
+  animation: pulse 2s infinite;
+  border-color: var(--cyan);
+  box-shadow: 0 0 8px rgba(0,229,255,0.3);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ==========================================================
+   RANGES SLIDERS
+   ========================================================== */
+
+.range-group input[type=range] {
+  accent-color: var(--cyan);
+  width: 100%;
+}
+
+/* ==========================================================
+   TABLEAUX DE CONTEXTE
+   ========================================================== */
+
+.context-meter {
+  background: var(--hull);
+  border: var(--hud-border);
+  border-radius: var(--r);
+  padding: 4px 8px;
+  font-size: 9px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.context-bar {
+  width: 120px;
+  height: 6px;
+  background: var(--wire);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-left: 6px;
+}
+
+.context-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.context-bar-fill.warn { background: var(--warning); }
+.context-bar-fill.danger { background: var(--danger); }
+.context-bar-fill.success { background: var(--neon); }
+
+/* ==========================================================
+   RESPONSIVE AMÉLIORÉS
+   ========================================================== */
+
+@media (max-width: 400px) {
+  .context-meter { display: none; }
+  .data-grid { grid-template-columns: 1fr !important; }
+  .message { max-width: 100% !important; }
+}

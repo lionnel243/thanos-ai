@@ -1,0 +1,16 @@
+{
+  "name": "dunia-ai",
+  "version": "2.0.0",
+  "description": "DUNIA AI - Personal Assistant Agent",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Open index.html in browser'",
+    "build": "echo 'Build complete'"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0"
+  }
+}
